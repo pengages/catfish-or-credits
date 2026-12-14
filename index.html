@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Catfish or Credits? — Free AI offers, tested first-hand</title>
+<meta name="description" content="A public ledger of free AI credit offers: what was promised, what actually landed, and which ones were catfish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef6f1; --bg2:#dcefe4; --card:#fffdf7; --ink:#10231c; --muted:#4c655b;
+  --line:#10231c; --teal:#0b6e5d; --teal-soft:#c9ecdd; --coral:#e4572e; --coral-soft:#ffe0d3;
+  --gold:#e9a319; --gold-soft:#fdeec4; --violet:#6c4bd8; --violet-soft:#e4dcff;
+  --shadow:6px 6px 0 var(--line); --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0a1a16;--bg2:#0f2921;--card:#122b23;--ink:#eaf6ef;--muted:#a7c4b7;--line:#eaf6ef;
+  --teal:#3dd6b0;--teal-soft:#173f33;--coral:#ff8a5c;--coral-soft:#452416;--gold:#ffc94d;--gold-soft:#42330e;
+  --violet:#b39dff;--violet-soft:#2c2150;--shadow:6px 6px 0 rgba(0,0,0,.55)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;line-height:1.5;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea,summary{min-height:44px;font:inherit;color:inherit}
+a{color:var(--teal);font-weight:700}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* hero */
+.hero{background:radial-gradient(720px 380px at 85% -10%,var(--teal-soft),transparent 65%),linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:2px solid var(--line);overflow:hidden}
+.hero-in{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center;padding:44px 0 36px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:600}
+h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(2.6rem,7vw,4.6rem);line-height:.98;margin:.35rem 0 .8rem;letter-spacing:-.01em}
+h1 .q{color:var(--coral)}
+.lede{font-size:1.12rem;color:var(--muted);max-width:36rem;margin:0 0 1.2rem}
+.lede strong{color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:2px solid var(--line);border-radius:999px;
+  background:var(--teal);color:#fff;font-weight:700;text-decoration:none;box-shadow:4px 4px 0 var(--line);cursor:pointer;transition:transform .12s}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn.ghost{background:var(--card);color:var(--ink)}
+@media (prefers-color-scheme:dark){.btn{color:#06231b}}
+.fishbox{position:relative}
+.fishbox svg{width:100%;height:auto;display:block}
+.stamp{position:absolute;right:2%;bottom:6%;transform:rotate(-8deg);border:3px solid var(--coral);color:var(--coral);
+  font-family:"IBM Plex Mono",monospace;font-weight:600;letter-spacing:.1em;padding:4px 12px;border-radius:8px;
+  background:color-mix(in srgb,var(--card) 82%,transparent);font-size:.85rem;text-transform:uppercase}
+/* scoreboard */
+.score{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-26px 0 8px;position:relative;z-index:2}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.stat b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.9rem;display:block;line-height:1.05}
+.stat span{color:var(--muted);font-size:.88rem}
+.stat.landed b{color:var(--teal)} .stat.pending b{color:var(--gold)} .stat.dud b{color:var(--coral)}
+/* ending soon */
+.soon{margin:26px 0 6px;background:var(--gold-soft);border:2px solid var(--line);border-radius:var(--radius);padding:16px 20px}
+.soon h2{font-family:"Bricolage Grotesque",sans-serif;margin:0 0 6px;font-size:1.25rem}
+.soon ul{margin:0;padding-left:1.15rem}
+.soon li{margin:3px 0}
+/* confirmed legitimate */
+.safe{margin:26px 0 6px;background:var(--teal-soft);border:2px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.safe h2{font-family:"Bricolage Grotesque",sans-serif;margin:0 0 4px;font-size:1.3rem}
+.safe p{margin:0;color:var(--muted);max-width:44rem}
+.safe p strong{color:var(--ink)}
+/* controls */
+.controls{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);
+  padding:16px 0 12px;margin-top:18px;border-bottom:1px dashed color-mix(in srgb,var(--ink) 35%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.chip .n{font-family:"IBM Plex Mono",monospace;font-weight:500;opacity:.75;font-size:.85em}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:11px}
+.tools label{font-weight:600;font-size:.92rem;display:flex;align-items:center;gap:8px}
+select,input[type="search"],input[type="text"],textarea{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+input[type="search"]{flex:1;min-width:180px}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;padding:26px 0 10px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:20px;display:flex;flex-direction:column;gap:12px}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.45rem;margin:0;line-height:1.1}
+.via{color:var(--muted);font-size:.88rem;margin-top:2px}
+.badge{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  padding:5px 10px;border-radius:999px;border:2px solid var(--line);white-space:nowrap;transform:rotate(2deg)}
+.badge.landed{background:var(--teal-soft);color:var(--teal)}
+.badge.pending{background:var(--gold-soft);color:color-mix(in srgb,var(--gold) 72%,var(--ink))}
+.badge.unverified{background:var(--violet-soft);color:var(--violet)}
+.badge.dud{background:var(--coral-soft);color:var(--coral)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.vs div{padding:10px 12px}
+.vs div:first-child{border-right:2px dashed color-mix(in srgb,var(--ink) 40%,transparent)}
+.vs small{display:block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.vs strong{font-size:1.02rem;line-height:1.3;display:block;margin-top:2px}
+.catch{font-size:.95rem;margin:0}
+.catch b{color:var(--coral)}
+.meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:.76rem;border:1.5px solid color-mix(in srgb,var(--ink) 45%,transparent);
+  border-radius:999px;padding:3px 10px;color:var(--muted)}
+.tag.hot{border-color:var(--coral);color:var(--coral);font-weight:600}
+details{border-top:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent);padding-top:6px}
+summary{cursor:pointer;font-weight:700;display:flex;align-items:center;min-height:44px}
+details ol{margin:4px 0 8px;padding-left:1.3rem}
+details li{margin:4px 0}
+.empty{grid-column:1/-1;text-align:center;padding:44px 20px;border:2px dashed color-mix(in srgb,var(--ink) 40%,transparent);border-radius:var(--radius);color:var(--muted)}
+/* how verdicts work + form */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:34px 0}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+.panel h2{font-family:"Bricolage Grotesque",sans-serif;font-size:1.6rem;margin:0 0 10px}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.legend li{display:flex;gap:12px;align-items:flex-start}
+.legend .badge{margin-top:2px}
+form{display:grid;gap:12px}
+form label{font-weight:600;font-size:.93rem;display:grid;gap:5px}
+form input,form select,form textarea{width:100%}
+textarea{min-height:84px;resize:vertical}
+.note{font-size:.88rem;color:var(--muted);margin:0}
+#reportOut{display:none;background:var(--bg);border:2px dashed color-mix(in srgb,var(--ink) 45%,transparent);
+  border-radius:12px;padding:14px;font-family:"IBM Plex Mono",monospace;font-size:.85rem;white-space:pre-wrap;word-break:break-word}
+footer{border-top:2px solid var(--line);margin-top:20px;padding:26px 0 40px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between}
+@media (max-width:820px){
+  .hero-in{grid-template-columns:1fr;padding:32px 0 30px}
+  .fishbox{max-width:340px;margin:0 auto;width:100%}
+  .score{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr}
+}
+@media (max-width:420px){.score{grid-template-columns:1fr 1fr}.stat b{font-size:1.5rem}.vs{grid-template-columns:1fr}.vs div:first-child{border-right:none;border-bottom:2px dashed color-mix(in srgb,var(--ink) 40%,transparent)}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow">A first-hand ledger · Tested December 2026</p>
+      <h1>Catfish<br>or Credits<span class="q">?</span></h1>
+      <p class="lede">Free AI credit offers promise the moon. Some land in your account. Some are pure catfish. This ledger records <strong>what was promised vs. what actually landed</strong> — landed and catfish verdicts were tested first-hand; pending and unverified offers stay labeled until a balance proves them.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#ledger">See the verdicts ↓</a>
+        <a class="btn ghost" href="#report">Report an offer</a>
+      </div>
+    </div>
+    <div class="fishbox" aria-hidden="true">
+      <svg viewBox="0 0 420 320" role="img" aria-label="">
+        <line x1="330" y1="0" x2="330" y2="88" stroke="var(--muted)" stroke-width="3" stroke-dasharray="7 6"/>
+        <path d="M330 88 v22 a20 20 0 1 1 -20 -20" fill="none" stroke="var(--coral)" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="330" cy="70" r="26" fill="var(--gold)" stroke="var(--line)" stroke-width="3"/>
+        <text x="330" y="80" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="26" fill="#10231c">$</text>
+        <ellipse cx="185" cy="215" rx="140" ry="72" fill="var(--teal)" stroke="var(--line)" stroke-width="3"/>
+        <path d="M52 215 L6 162 Q26 215 6 268 Z" fill="var(--teal-soft)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M150 150 Q190 108 238 146 Q196 138 150 150Z" fill="var(--teal-soft)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M120 272 Q160 302 205 274 Q162 282 120 272Z" fill="var(--teal-soft)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="272" cy="196" r="13" fill="#fffdf7" stroke="var(--line)" stroke-width="3"/>
+        <circle cx="276" cy="196" r="6" fill="#10231c"/>
+        <path d="M292 238 Q316 230 322 214" fill="none" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M318 222 Q368 206 396 224" fill="none" stroke="var(--line)" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M316 240 Q362 248 392 268" fill="none" stroke="var(--line)" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M120 178 Q104 215 120 252" fill="none" stroke="var(--line)" stroke-width="3" opacity=".45"/>
+        <circle cx="96" cy="120" r="9" fill="none" stroke="var(--teal)" stroke-width="3" opacity=".6"/>
+        <circle cx="70" cy="88" r="6" fill="none" stroke="var(--teal)" stroke-width="3" opacity=".45"/>
+        <circle cx="356" cy="150" r="7" fill="none" stroke="var(--teal)" stroke-width="3" opacity=".5"/>
+      </svg>
+      <span class="stamp">Tested, not promised</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="score" aria-label="Ledger totals">
+    <div class="stat landed"><b>$520</b><span>in one-time balances landed &amp; verified, plus recurring free tiers</span></div>
+    <div class="stat pending"><b>$625</b><span>pending — review / claim awaited</span></div>
+    <div class="stat dud"><b>6</b><span>catfish caught &amp; named</span></div>
+    <div class="stat"><b>31</b><span>offers &amp; providers on the ledger so far</span></div>
+  </section>
+
+  <section class="safe" aria-label="Confirmed legitimate providers">
+    <div>
+      <h2>🟢 Confirmed legitimate — keep off the blacklist</h2>
+      <p>For comparison, these are providers with <strong>positive results on file</strong>: Deepgram, Cartesia, Cloudflare Workers AI, Vercel AI Gateway, Pollinations, Muse, OpenRouter, Google AI Studio, Krea, PixAI, ElevenLabs, Tavily, Exa, Groq, Zhipu, Brave Search, Ollama, Firecrawl, and Jina AI — alongside You.com, Luxor, and onBuzz. They're on the ledger as <strong>Landed</strong>, so search and filters cover them too.</p>
+    </div>
+    <button class="btn" id="showLanded" type="button">Show landed only ↓</button>
+  </section>
+
+  <section class="soon" aria-label="Needs attention">
+    <h2>⏳ Ending soon &amp; awaiting word</h2>
+    <ul>
+      <li><strong>You.com $100</strong> — credits expire around <strong>Feb 9, 2027</strong> (<span id="youCountdown">counting…</span>). Spend them on search before they evaporate.</li>
+      <li><strong>Adaption $500</strong> — organizer-confirmed for Rogue AI sprint participants, but claim instructions are still pending and it's unclear whether registration alone counts.</li>
+      <li><strong>Nebius $125 bundle</strong> — sitting in dev-account review. Nothing is confirmed granted until approval lands.</li>
+    </ul>
+  </section>
+
+  <div class="controls" id="ledger">
+    <div class="chips" role="group" aria-label="Filter by verdict">
+      <button class="chip" data-filter="all" aria-pressed="true">All <span class="n">31</span></button>
+      <button class="chip" data-filter="landed" aria-pressed="false">✅ Landed <span class="n">22</span></button>
+      <button class="chip" data-filter="pending" aria-pressed="false">⏳ Pending <span class="n">2</span></button>
+      <button class="chip" data-filter="unverified" aria-pressed="false">🔎 Unverified <span class="n">1</span></button>
+      <button class="chip" data-filter="dud" aria-pressed="false">🎣 Catfish <span class="n">6</span></button>
+    </div>
+    <div class="tools">
+      <input type="search" id="search" placeholder="Search offers — try “Deepgram”, “Shipmas”, or “tokens”" aria-label="Search offers">
+      <label>Expiry
+        <select id="expiryFilter" aria-label="Filter by expiry">
+          <option value="all">Any</option>
+          <option value="dated">Has a known expiry</option>
+          <option value="none">No expiry stated</option>
+        </select>
+      </label>
+      <label>Sort
+        <select id="sort" aria-label="Sort offers">
+          <option value="verdict">Verdict first</option>
+          <option value="value">Biggest promise</option>
+          <option value="expiry">Soonest expiry</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <section class="grid" id="grid" aria-live="polite"></section>
+
+  <div class="split">
+    <section class="panel" aria-labelledby="howH">
+      <h2 id="howH">How a verdict is earned</h2>
+      <ul class="legend">
+        <li><span class="badge landed">Landed</span><span>Credits seen in a real account, first-hand. Not a screenshot from the promo page — the balance itself. Includes the 🟢 confirmed-legitimate providers with positive results on file.</span></li>
+        <li><span class="badge pending">Pending</span><span>Offer is real on paper, but a review, approval, or claim step stands between the promise and the balance.</span></li>
+        <li><span class="badge unverified">Unverified</span><span>Provider-confirmed terms, but not yet landed in a tested account. Shown anyway — better to try and fail than miss out — and labeled as such.</span></li>
+        <li><span class="badge dud">Catfish</span><span>Tested and nothing arrived, credits landed but inference doesn't work, or the fine print quietly cancels the headline. Named so you don't waste a signup.</span></li>
+      </ul>
+      <p class="note" style="margin-top:16px">Seeded December 2026 with one hunter's first-hand results. Verdicts change when balances do — pending offers get promoted or demoted as evidence lands.</p>
+    </section>
+
+    <section class="panel" id="report" aria-labelledby="reportH">
+      <h2 id="reportH">Caught one? Report it</h2>
+      <p class="note" style="margin-bottom:14px">Tested an offer — landed or catfish? Fill this in and copy the report to send it in. Submissions are reviewed before anything joins the ledger; nothing is published automatically.</p>
+      <form id="reportForm">
+        <label>Provider / offer name
+          <input type="text" id="fName" required placeholder="e.g. Acme AI $50 signup credits">
+        </label>
+        <label>Your verdict
+          <select id="fVerdict">
+            <option value="Landed — credits in my account">✅ Landed — credits in my account</option>
+            <option value="Pending — waiting on review/claim">⏳ Pending — waiting on review/claim</option>
+            <option value="Unverified — heard about it, untested">🔎 Unverified — heard about it, untested</option>
+            <option value="Catfish — tested, nothing arrived">🎣 Catfish — tested, nothing arrived</option>
+          </select>
+        </label>
+        <label>What was promised vs. what happened
+          <textarea id="fDetail" required placeholder="Promised $X for signup. Actually got… (mention card requirements, expiry, region locks)"></textarea>
+        </label>
+        <label>Claim steps you took (optional)
+          <textarea id="fSteps" placeholder="1. Signed up… 2. Verified…"></textarea>
+        </label>
+        <button class="btn" type="submit" id="copyBtn">Copy my report</button>
+        <p class="note" id="copyMsg" role="status"></p>
+        <div id="reportOut" aria-label="Your report text"></div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong>Catfish or Credits?</strong> — built for the Merry Shipmas hackathon, December 2026.</span>
+    <span>Promises are cheap. Balances don't lie. 🎣</span>
+  </div>
+</footer>
+
+<script>
+var OFFERS = [
+  {name:"You.com", via:"Direct signup · tested Dec 2026", verdict:"landed", label:"✅ Landed",
+   promised:"$100 starter credits", landed:"$100 in account",
+   detail:"Web Search & Research APIs. $10 on signup, +$90 after GitHub / work-email verification. The Inference Router is <b>not</b> included.",
+   expiry:"2027-02-09", expiryLabel:"Expires ~Feb 9, 2027", value:100,
+   steps:["Sign up for a You.com developer account — $10 starter credits land.","Verify with GitHub or a work email to unlock the extra $90.","Create an API key and spend on Web Search / Research APIs before the ~60-day expiry."]},
+  {name:"Luxor", via:"Via Merry Shipmas · tested Dec 2026", verdict:"landed", label:"✅ Landed",
+   promised:"$150 credits", landed:"$150 balance, no card",
+   detail:"Claimed through the Merry Shipmas app and landed with <b>no payment method connected</b>. Another +$100 is offered if you add a card — but that switches on auto-reload, so only bite if you'll actually use the runners/sandboxes.",
+   expiry:null, expiryLabel:"No expiry stated", value:150,
+   steps:["Join Merry Shipmas and open the Luxor offer in the app.","Claim the credits — the $150 balance lands without a card.","Skip the +$100 card bonus unless you want auto-reload turned on."]},
+  {name:"onBuzz", via:"Via Apart Research “Rogue AI” sprint · Dec 13, 2026", verdict:"landed", label:"✅ Landed",
+   promised:"$50 starter credits", landed:"$50 in account",
+   detail:"Every participant in the online, free-to-join Rogue AI sprint gets $50 in onBuzz starter credits. Registered Dec 13 and the balance showed up the same day — no catfish here.",
+   expiry:null, expiryLabel:"No expiry stated", value:50,
+   steps:["Register for the Apart Research Rogue AI sprint.","Claim the onBuzz starter credits offered to participants.","Check your onBuzz balance — $50 landed same-day in testing."]},
+  {name:"Deepgram", via:"Confirmed legitimate · positive result on file", verdict:"landed", label:"🟢 Confirmed legit",
+   promised:"$200 credits", landed:"$200 credits confirmed",
+   detail:"On the keep-off-the-blacklist list: $200 in credits with a positive result on file. No catch recorded yet — report one if the terms change.",
+   expiry:null, expiryLabel:"No expiry stated", value:200, steps:[]},
+  {name:"Cartesia", via:"Confirmed legitimate · positive result on file", verdict:"landed", label:"🟢 Confirmed legit",
+   promised:"20,000 monthly credits", landed:"20,000 credits / month",
+   detail:"A recurring monthly credit allowance that actually shows up. Keep off the blacklist.",
+   expiry:null, expiryLabel:"Monthly allowance", value:0, steps:[]},
+  {name:"Cloudflare Workers AI", via:"Confirmed legitimate · positive result on file", verdict:"landed", label:"🟢 Confirmed legit",
+   promised:"Recurring free inference", landed:"Free allowance confirmed",
+   detail:"A recurring free inference allowance with positive results on file — the kind of boring reliability the catfish never offer.",
+   expiry:null, expiryLabel:"Recurring allowance", value:0, steps:[]},
+  {name:"Vercel AI Gateway", via:"Confirmed legitimate · positive result on file", verdict:"landed", label:"🟢 Confirmed legit",
+   promised:"$5 monthly credits", landed:"$5 / month confirmed",
+   detail:"Small but real: $5 in credits every month, confirmed working. Keep off the blacklist.",
+   expiry:null, expiryLabel:"Monthly credits", value:5, steps:[]},
+  {name:"Pollinations", via:"Confirmed legitimate · positive result on file", verdict:"landed", label:"🟢 Confirmed legit",
+   promised:"Promotional credits + inference", landed:"Credits earned, inference working",
+   detail:"Earned promotional credits and working inference — both halves of the promise delivered.",
+   expiry:null, expiryLabel:"No expiry stated", value:0, steps:[]},
+  {name:"Muse", via:"Confirmed legitimate · positive result on file", verdict:"landed", label:"🟢 Confirmed legit",
+   promised:"Referral token credits", landed:"Substantial credits confirmed",
+   detail:"Substantial referral token credits, confirmed landed. The referral program pays what it promises.",
+   expiry:null, expiryLabel:"No expiry stated", value:0, steps:[]},
+  {name:"OpenRouter", via:"Confirmed legitimate · positive result on file", verdict:"landed", label:"🟢 Confirmed legit",
+   promised:"Free inference endpoints", landed:"Free endpoints operational",
+   detail:"Operational free inference endpoints with positive results on file. A staple of the free stack.",
+   expiry:null, expiryLabel:"Recurring free tier", value:0, steps:[]},
+  {name:"Google AI Studio", via:"Confirmed legitimate · positive result on file", verdict:"landed", label:"🟢 Confirmed legit",
+   promised:"Free inference", landed:"Working free inference",
+   detail:"Working free inference, confirmed first-hand. Keep off the blacklist.",
+   expiry:null, expiryLabel:"Recurring free tier", value:0, steps:[]},
+  {name:"Krea", via:"Confirmed legitimate · positive result on file", verdict:"landed", label:"🟢 Confirmed legit",
+   promised:"Daily free generation credits", landed:"Daily credits confirmed",
+   detail:"Daily free generation credits that refresh as promised. Keep off the blacklist.",
+   expiry:null, expiryLabel:"Daily credits", value:0, steps:[]},
+  {name:"PixAI", via:"Confirmed legitimate · positive result on file", verdict:"landed", label:"🟢 Confirmed legit",
+   promised:"Daily generation credits", landed:"Daily credits confirmed",
+   detail:"Daily generation credits with a positive result on file. Keep off the blacklist.",
+   expiry:null, expiryLabel:"Daily credits", value:0, steps:[]},
+  {name:"ElevenLabs", via:"Free Plan as listed on aiymao · tested first-hand Dec 2026", verdict:"landed", label:"✅ Landed",
+   promised:"10,000 credits / month", landed:"Confirmed as stated",
+   detail:"10,000 free credits every month for speech, sound effects, music, and voice design — <b>no card required</b>. The catch: no commercial license, no voice cloning, no credit rollover, and audio capped at 128 kbps on the Free plan.",
+   expiry:null, expiryLabel:"Resets monthly", value:0, steps:[]},
+  {name:"Tavily", via:"Free Researcher Plan as listed on aiymao · tested first-hand Dec 2026", verdict:"landed", label:"✅ Landed",
+   promised:"1,000 credits / month", landed:"Confirmed as stated",
+   detail:"1,000 API credits a month for agent web search — about 1,000 basic or 500 advanced searches, <b>no card required</b>. Requests stop when the credits run out until the reset on the 1st; development keys are limited to 100 requests per minute.",
+   expiry:null, expiryLabel:"Resets on the 1st", value:0, steps:[]},
+  {name:"Exa", via:"Free Credits as listed on aiymao · tested first-hand Dec 2026", verdict:"landed", label:"✅ Landed",
+   promised:"$20 free credits", landed:"Confirmed — as usual",
+   detail:"$10 on signup plus a $10 onboarding bonus, then the free balance resets to <b>$10/month</b>. No card required. A search-API staple that keeps paying what it promises.",
+   expiry:null, expiryLabel:"Resets to $10/mo", value:20, steps:[]},
+  {name:"Groq", via:"GroqCloud Free as listed on aiymao · tested first-hand Dec 2026", verdict:"landed", label:"✅ Landed",
+   promised:"Free API, no card", landed:"CONFIRMED",
+   detail:"OpenAI-compatible API with <b>no card required</b>. Published free limits include 30 RPM / 1K RPD / 8K TPM / 200K TPD on gpt-oss-120b/20b and qwen3.8-27b, and 20 RPM / 2K RPD on whisper-large-v3.",
+   expiry:null, expiryLabel:"Recurring free tier", value:0, steps:[]},
+  {name:"Zhipu AI", via:"BigModel free GLM Flash models as listed on aiymao · tested first-hand Dec 2026", verdict:"landed", label:"✅ Landed",
+   promised:"Free GLM-4.7-Flash & GLM-4.6V-Flash", landed:"CONFIRMED",
+   detail:"GLM-4.7-Flash (200K context, 128K output) and the GLM-4.6V-Flash vision model are <b>free, including cache</b> — no card, no payment. Legacy GLM-4.5-Flash requests route to GLM-4.7-Flash. Paid models still bill from top-ups.",
+   expiry:null, expiryLabel:"Permanent free tier", value:0, steps:[]},
+  {name:"Brave Search API", via:"Search plan as listed on aiymao · tested first-hand Dec 2026", verdict:"landed", label:"✅ Landed",
+   promised:"$5 credit / month", landed:"Confirmed — card required",
+   detail:"US$5 in automatically applied monthly Search credit — about 1,000 requests at $5 per 1,000. It lands, but <b>a card is required and expect a $1 hold</b> at signup. No subscription fee; extra usage draws from prepaid credits.",
+   expiry:null, expiryLabel:"Monthly credit", value:5,
+   steps:["Register for Brave Search API and choose the Search plan.","Add a card — expect a $1 verification hold.","The $5 monthly credit applies automatically (~1,000 requests)."]},
+  {name:"Ollama", via:"As listed on aiymao · tested first-hand Dec 2026", verdict:"landed", label:"✅ Landed",
+   promised:"Unlimited local + $0 cloud entry", landed:"Confirmed",
+   detail:"Unlimited free local model execution on your own hardware, permanently. Cloud pay-as-you-go starts at $0/month with 3 concurrent requests (50% off off-peak) — but cloud tokens bill per use, so local is where it's truly free.",
+   expiry:null, expiryLabel:"Permanent free tier", value:0, steps:[]},
+  {name:"Firecrawl", via:"Free Plan as listed on aiymao · tested first-hand Dec 2026", verdict:"landed", label:"✅ Landed",
+   promised:"1,000 credits / month", landed:"Confirmed",
+   detail:"1,000 recurring credits a month — roughly 1,000 scraped pages or 500 searches — with <b>no card required</b>. No rollover, and the free plan is capped at 2 concurrent requests and a 2/min crawl limit.",
+   expiry:null, expiryLabel:"Resets monthly", value:0, steps:[]},
+  {name:"Jina AI", via:"As listed on aiymao · tested first-hand Dec 2026", verdict:"landed", label:"✅ Landed",
+   promised:"10M free tokens", landed:"Confirmed",
+   detail:"New API keys get <b>10 million free tokens</b> across Reader, Search, Embeddings, and Reranker, with 100–500 RPM limits and no card. The catch: non-commercial use only (CC-BY-NC).",
+   expiry:null, expiryLabel:"One-time grant", value:0, steps:[]},
+  {name:"Experiential Labs", via:"Provider-confirmed terms · not yet landed in a tested account", verdict:"unverified", label:"🔎 Unverified",
+   promised:"1M free tokens / day", landed:"Not yet tested",
+   detail:"1M free tokens a day across <b>GPT-6 Luna, DeepSeek V4.1 Flash, and Clef</b> — provider-confirmed. The catch: card verification with a <b>$1 hold</b>. Shown because the terms check out; promoted to Landed only when a tested balance proves it.",
+   expiry:null, expiryLabel:"Daily allowance", value:0,
+   steps:["Sign up with Experiential Labs.","Complete card verification (expect a $1 hold).","Draw on the 1M tokens/day across GPT-6 Luna, DeepSeek V4.1 Flash, and Clef."]},
+  {name:"Nebius", via:"Via Merry Shipmas · awaiting dev-account review", verdict:"pending", label:"⏳ Pending",
+   promised:"$125 bundle listed", landed:"$0 so far — in review",
+   detail:"The listing is generous: <b>$25 AI Cloud + $25 Token Factory + $25 Tavily + $50 Toloka</b> credits. But signup triggers a dev-account review, and nothing is confirmed granted until approval lands. Legit company, real review gate.",
+   expiry:null, expiryLabel:"Pending approval", value:125,
+   steps:["Open the Nebius offer in the Merry Shipmas app and sign up.","Wait for dev-account review / approval.","On approval, check each balance: AI Cloud, Token Factory, Tavily, Toloka."]},
+  {name:"Adaption", via:"Apart Research “Rogue AI” sprint · claim instructions pending", verdict:"pending", label:"⏳ Pending",
+   promised:"$500 platform credits", landed:"Claim email awaited",
+   detail:"Organizer-confirmed: all Rogue AI sprint participants receive <b>$500 in Adaption Platform credits</b>. The open question — does registration alone count as “participant,” or is a submission required? Claim instructions are still pending, so this stays Pending until credits or instructions arrive.",
+   expiry:null, expiryLabel:"Claim pending", value:500,
+   steps:["Register for the Apart Research Rogue AI sprint.","Watch your inbox — organizers said they'll follow up with how to claim.","If registration alone doesn't count, a submission covers both readings."]},
+  {name:"Runable", via:"Tested first-hand · Dec 2026", verdict:"dud", label:"🎣 Catfish",
+   promised:"Free credits", landed:"Nothing arrived",
+   detail:"Tested, and no credits ever landed. <b>Don't waste the signup</b> — this one is a dud.",
+   expiry:null, expiryLabel:"—", value:0,
+   steps:["There are no claim steps worth taking.","If you already signed up, don't hold your breath — nothing landed in testing."]},
+  {name:"Asari AI", via:"Tested twice · Dec 2026", verdict:"dud", label:"🎣 Catfish",
+   promised:"$100, then $20", landed:"$0, twice",
+   detail:"Tested twice: no $100, and no $20 either. <b>Catfished twice.</b>",
+   expiry:null, expiryLabel:"—", value:100,
+   steps:["Don't. Two separate signups produced zero credits.","If a new Asari promo appears, treat the headline number as fiction."]},
+  {name:"OpenAI via Shipmas", via:"Merry Shipmas listing · fine print caught Dec 2026", verdict:"dud", label:"🎣 SF-only catch",
+   promised:"$100 for every builder", landed:"SF check-in only",
+   detail:"Public listings said every Shipmas builder gets $100 in OpenAI API credits. The app itself says otherwise: <b>“In person · San Francisco check-in only.”</b> Great if you're in SF; a catfish for everyone building online.",
+   expiry:null, expiryLabel:"In-person only", value:100,
+   steps:["Building online? Skip it — the credits require San Francisco in-person check-in.","In SF during Shipmas? Check in on site to claim."]},
+  {name:"Modal", via:"Starter plan as listed on aiymao · tested first-hand Dec 2026", verdict:"dud", label:"🎣 Catfish",
+   promised:"$30/month free compute", landed:"Did not get it",
+   detail:"The listing promises $30/month in free compute credits on the $0 Starter plan for every registered team. Tested first-hand: <b>the $30 never showed up.</b> Don't plan workloads around it.",
+   expiry:null, expiryLabel:"—", value:30,
+   steps:["Don't count on the $30 — it didn't land in testing.","If you sign up anyway, check your billing page before running anything you'd be charged for."]},
+  {name:"BytePlus ModelArk", via:"New-user package as listed on aiymao · tested first-hand Dec 2026", verdict:"dud", label:"🎣 Blocked",
+   promised:"500K tokens/LLM + image & video quotas", landed:"Not available as listed",
+   detail:"Listed as a no-card new-user package: 500K free tokens per LLM (10M+ total), 200 free images per Seedream model, 2M Seedance video tokens. In practice it's <b>not available without Alibaba Cloud — and Alibaba Cloud needs a card</b>. The no-card promise doesn't survive contact with signup.",
+   expiry:null, expiryLabel:"Card wall", value:0,
+   steps:["Skip it if you're hunting no-card offers — the route runs through Alibaba Cloud.","Alibaba Cloud signup requires a card, whatever the listing says."]},
+  {name:"AnyAPI", via:"Tested first-hand · Dec 13, 2026", verdict:"dud", label:"🎣 Credits, no inference",
+   promised:"Free credits + free-model inference", landed:"100,000 credits, 0 completions",
+   detail:"A new species of catfish: <b>the credits actually landed</b> — balance shows A: 100,000 — <b>but inference doesn't work</b>. Repeated calls to google/gemma-4-26b-a4b-it:free and the nvidia/nemotron-3.5-lightning free models all came back FAIL with <b>429 RateLimitError</b>, cost 0, completion tokens 0. A balance you can't spend is decoration, not credits.",
+   expiry:null, expiryLabel:"Unusable as tested", value:0,
+   steps:["Don't plan around the balance — it landed, but no tested inference call completed.","If you try it anyway, fire one free-model request and check the logs for 429s before wiring it into anything."]}
+];
+
+var grid = document.getElementById('grid');
+var state = {filter:'all', search:'', expiry:'all', sort:'verdict'};
+var ORDER = {landed:0, pending:1, unverified:2, dud:3};
+
+function daysUntil(iso){
+  var now = new Date(); now.setHours(0,0,0,0);
+  var then = new Date(iso + 'T00:00:00');
+  return Math.round((then - now) / 86400000);
+}
+var youDays = daysUntil('2027-02-09');
+document.getElementById('youCountdown').textContent =
+  youDays > 0 ? youDays + ' days left' : (youDays === 0 ? 'expires today' : 'expiry date passed — check your balance');
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+function render(){
+  var list = OFFERS.filter(function(o){
+    if(state.filter !== 'all' && o.verdict !== state.filter) return false;
+    if(state.expiry === 'dated' && !o.expiry) return false;
+    if(state.expiry === 'none' && o.expiry) return false;
+    if(state.search){
+      var hay = (o.name+' '+o.via+' '+o.promised+' '+o.landed+' '+o.detail).toLowerCase();
+      if(hay.indexOf(state.search) === -1) return false;
+    }
+    return true;
+  });
+  list.sort(function(a,b){
+    if(state.sort === 'value') return b.value - a.value;
+    if(state.sort === 'expiry'){
+      if(!a.expiry && !b.expiry) return ORDER[a.verdict]-ORDER[b.verdict];
+      if(!a.expiry) return 1; if(!b.expiry) return -1;
+      return a.expiry < b.expiry ? -1 : 1;
+    }
+    return ORDER[a.verdict]-ORDER[b.verdict] || b.value-a.value;
+  });
+  if(!list.length){
+    grid.innerHTML = '<div class="empty"><strong>No offers match.</strong><br>Try clearing the search or picking a different verdict — the catfish are hiding elsewhere.</div>';
+    return;
+  }
+  grid.innerHTML = list.map(function(o){
+    var hot = o.expiry && daysUntil(o.expiry) <= 90;
+    var expiryTag = o.expiry
+      ? '<span class="tag'+(hot?' hot':'')+'">⏰ '+esc(o.expiryLabel)+(daysUntil(o.expiry)>0 ? ' · '+daysUntil(o.expiry)+'d left':'')+'</span>'
+      : '<span class="tag">'+esc(o.expiryLabel)+'</span>';
+    return '<article class="card">'
+      + '<div class="card-top"><div><h3>'+esc(o.name)+'</h3><div class="via">'+esc(o.via)+'</div></div>'
+      + '<span class="badge '+o.verdict+'">'+esc(o.label)+'</span></div>'
+      + '<div class="vs"><div><small>Promised</small><strong>'+esc(o.promised)+'</strong></div>'
+      + '<div><small>Actually landed</small><strong>'+esc(o.landed)+'</strong></div></div>'
+      + '<p class="catch">'+o.detail+'</p>'
+      + '<div class="meta">'+expiryTag+'</div>'
+      + (o.steps && o.steps.length
+        ? '<details><summary>Claim steps</summary><ol>'
+          + o.steps.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')
+          + '</ol></details>'
+        : '')
+      + '</article>';
+  }).join('');
+}
+
+document.querySelectorAll('.chip').forEach(function(chip){
+  chip.addEventListener('click', function(){
+    document.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed','false');});
+    chip.setAttribute('aria-pressed','true');
+    state.filter = chip.getAttribute('data-filter');
+    render();
+  });
+});
+document.getElementById('showLanded').addEventListener('click', function(){
+  document.querySelector('.chip[data-filter="landed"]').click();
+  document.getElementById('ledger').scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('search').addEventListener('input', function(e){
+  state.search = e.target.value.trim().toLowerCase(); render();
+});
+document.getElementById('expiryFilter').addEventListener('change', function(e){
+  state.expiry = e.target.value; render();
+});
+document.getElementById('sort').addEventListener('change', function(e){
+  state.sort = e.target.value; render();
+});
+render();
+
+document.getElementById('reportForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = document.getElementById('fName').value.trim();
+  var verdict = document.getElementById('fVerdict').value;
+  var detail = document.getElementById('fDetail').value.trim();
+  var steps = document.getElementById('fSteps').value.trim();
+  var text = 'CATFISH OR CREDITS? — offer report\n'
+    + 'Offer: ' + name + '\n'
+    + 'Verdict: ' + verdict + '\n'
+    + 'Promised vs. happened: ' + detail
+    + (steps ? '\nClaim steps: ' + steps : '');
+  var out = document.getElementById('reportOut');
+  out.textContent = text;
+  out.style.display = 'block';
+  var msg = document.getElementById('copyMsg');
+  function done(ok){
+    msg.textContent = ok
+      ? 'Copied! Send it to the ledger keeper — submissions are reviewed before publishing.'
+      : 'Your report is ready below — copy it and send it in. Submissions are reviewed before publishing.';
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){done(true);}, function(){done(false);});
+  } else { done(false); }
+});
+</script>
+</body>
+</html>
